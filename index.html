@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="theme-color" content="#f6f7fb">
+  <title>Margin — Study notes, in order</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <a class="brand" href="#" aria-label="Margin home"><span class="brand-mark">m</span><span>margin<span class="brand-dot">.</span></span></a>
+      <button class="primary-button sidebar-new" id="newNoteBtn"><span class="plus">＋</span> New note <span class="shortcut">N</span></button>
+      <nav class="side-nav" aria-label="Main navigation">
+        <button class="nav-item active" data-view="all"><span class="nav-icon">▤</span> All notes <span class="nav-count" id="allCount">0</span></button>
+        <button class="nav-item" data-view="pinned"><span class="nav-icon pin-icon">⌖</span> Important <span class="nav-count" id="pinnedCount">0</span></button>
+        <button class="nav-item" data-view="completed"><span class="nav-icon check-icon">✓</span> Completed</button>
+      </nav>
+      <div class="sidebar-section">
+        <div class="section-heading"><span>YOUR SUBJECTS</span><button class="small-icon-button" id="addSubjectBtn" aria-label="Add subject" title="Add subject">＋</button></div>
+        <div id="subjectList" class="collection-list"></div>
+      </div>
+      <div class="sidebar-section chapters-section">
+        <div class="section-heading"><span>CHAPTER LISTS</span><button class="small-icon-button" id="newListBtn" aria-label="Make a new list" title="Make a new list">＋</button></div>
+        <div id="chapterList" class="collection-list"></div>
+      </div>
+      <div class="sidebar-bottom">
+        <div class="storage-card"><span class="storage-spark">✦</span><div><strong>Your study space</strong><small>Saved on this device</small></div><span class="green-dot"></span></div>
+        <div class="profile"><div class="avatar">S</div><div class="profile-copy"><strong>Study space</strong><small>Personal workspace</small></div><button class="more-button" id="exportAllBtn" title="Export all notes">···</button></div>
+      </div>
+    </aside>
+    <button class="sidebar-scrim" id="sidebarScrim" aria-label="Close navigation"></button>
+
+    <main class="main-area">
+      <header class="topbar">
+        <div class="breadcrumb"><span>Workspace</span><span class="crumb-slash">/</span><strong id="currentViewLabel">All notes</strong></div>
+        <div class="topbar-actions">
+          <button class="mobile-menu-button icon-button" id="mobileMenuBtn" aria-label="Open navigation">☰</button>
+          <label class="search-box"><span class="search-icon">⌕</span><input id="searchInput" type="search" placeholder="Search your pins and notes…" autocomplete="off"><kbd>⌘ K</kbd></label>
+          <button class="icon-button help-button" id="helpBtn" aria-label="Help">?</button>
+        </div>
+      </header>
+      <div class="workspace">
+        <section class="notes-column">
+          <div class="page-heading"><div><div class="eyebrow" id="notesEyebrow">YOUR LIBRARY <span class="eyebrow-dot"></span> <span id="noteCountLabel">0 NOTES</span></div><h1 id="pageTitle">All notes<span class="heading-period">.</span></h1><p id="pageSubtitle">A little structure goes a long way.</p></div><button class="mobile-new icon-button" id="mobileNewBtn" aria-label="New note">＋</button></div>
+          <div class="filter-row"><div class="filter-tabs"><button class="filter-tab selected" data-filter="all">Everything</button><button class="filter-tab" data-filter="recent">Recent</button><button class="filter-tab" data-filter="pinned">Important <span class="tiny-star">✦</span></button></div><button id="sortBtn" class="sort-button">Recently edited <span>⌄</span></button></div>
+          <div id="notesList" class="notes-list"></div>
+          <div id="emptyState" class="empty-state hidden"><div class="empty-art"><span>✦</span><span>✎</span><span>◌</span></div><h3 id="emptyTitle">A fresh page awaits</h3><p id="emptyMessage">Start a note, collect your thoughts, and make this space yours.</p><button class="text-action" id="emptyNewBtn">Create your first note <span>→</span></button></div>
+          <div class="list-footer"><span class="footer-dot"></span><span id="footerText">Your notes stay saved in this browser</span></div>
+        </section>
+
+        <section class="editor-column" id="editorPanel" aria-label="Note editor">
+          <div id="editorBlank" class="editor-blank"><div class="blank-illustration"><div class="paper-shadow"></div><div class="paper"><span class="paper-sun"></span><i></i><i></i><i></i><b>✦</b></div></div><h2>Make room for a thought.</h2><p>Select a note to keep going<br>or start something new.</p><button class="primary-button" id="blankNewBtn"><span class="plus">＋</span> Write a note</button><div class="blank-tip"><span>↵</span> Tip: try <kbd>N</kbd> for a new note</div></div>
+          <div id="editorView" class="editor-view hidden">
+            <div class="editor-topline"><button class="mobile-back" id="mobileBackBtn" aria-label="Back to notes">←</button><div class="save-status"><span class="save-dot"></span><span id="saveStatus">All changes saved</span></div><div class="editor-actions"><button class="editor-action" id="pinBtn" title="Mark important"><span>☆</span><span class="action-label">Important</span></button><button class="editor-action" id="exportBtn" title="Open in Google Docs"><span>↗</span><span class="action-label">Google Docs</span></button><button class="icon-button editor-more" id="deleteBtn" title="Delete note" aria-label="Delete note">⌫</button></div></div>
+            <div class="note-paper" id="notePaper">
+              <div class="meta-row"><span class="meta-icon">◷</span><span id="noteDate">JUST NOW</span><span class="meta-separator">·</span><span id="wordCount">0 WORDS</span></div>
+              <input id="noteTitle" class="note-title" type="text" placeholder="Untitled note" maxlength="120" aria-label="Note title">
+              <div class="taxonomy-row"><label class="field-chip subject-chip"><span class="chip-symbol">◉</span><input id="noteSubject" list="subjectOptions" placeholder="Add subject" aria-label="Subject"><datalist id="subjectOptions"></datalist></label><span class="taxonomy-arrow">/</span><label class="field-chip chapter-chip"><span class="chip-symbol">▦</span><input id="noteChapter" list="chapterOptions" placeholder="Add chapter" aria-label="Chapter"><datalist id="chapterOptions"></datalist></label><datalist id="chapterOptions"></datalist></div>
+              <div class="editor-toolbar" role="toolbar" aria-label="Text formatting">
+                <button data-command="bold" title="Bold (Ctrl+B)"><b>B</b></button><button data-command="italic" title="Italic (Ctrl+I)"><i>I</i></button><button data-command="underline" title="Underline (Ctrl+U)"><u>U</u></button><span class="toolbar-divider"></span><button data-command="formatBlock" data-value="h2" title="Heading">H<sub>2</sub></button><button data-command="insertUnorderedList" title="Bulleted list">☷</button><button id="checklistBtn" title="Insert checklist">☑</button><span class="toolbar-divider"></span><button id="linkBtn" title="Add link">↗</button><button id="imageBtn" title="Add image">▧</button><button id="drawBtn" title="Draw a note">✎</button><span class="toolbar-spacer"></span><div class="color-wrap"><button id="colorBtn" title="Note background color"><span class="color-dot"></span> Color</button><div id="colorMenu" class="color-menu hidden" aria-label="Note background colors"><button data-color="#fffdf8" aria-label="Cream"></button><button data-color="#fef3c7" aria-label="Butter yellow"></button><button data-color="#e8f4ec" aria-label="Sage green"></button><button data-color="#eaf1ff" aria-label="Sky blue"></button><button data-color="#f7eafd" aria-label="Lilac"></button><button data-color="#ffede8" aria-label="Peach"></button></div></div>
+              </div>
+              <div class="drawing-wrap hidden" id="drawingWrap"><div class="drawing-head"><span><span class="draw-spark">✦</span> Sketch pad <small>Draw with your mouse or touch</small></span><div><button id="clearDrawingBtn">Clear</button><button id="saveDrawingBtn" class="mini-save">Add to note</button><button id="closeDrawingBtn" aria-label="Close drawing">×</button></div></div><canvas id="drawingCanvas" width="900" height="320" aria-label="Drawing canvas"></canvas><div class="canvas-tools"><span>✎ Freehand</span><button id="penColorBtn" title="Change pen color">●</button><input id="penColor" type="color" value="#5965d8" aria-label="Pen color"><span class="canvas-hint">Your sketch will be saved with this note</span></div></div>
+              <div id="noteBody" class="note-body" contenteditable="true" spellcheck="true" data-placeholder="Start writing here… Add ideas, links, images, or a checklist."></div>
+              <div class="editor-bottom"><span><span class="bottom-spark">✦</span> Keep learning, one note at a time.</span><div><button id="downloadImagesBtn" title="Save images into an image folder">Save images <span>↓</span></button><button id="copyNoteBtn">Copy note <span>⧉</span></button></div></div>
+            </div>
+          </div>
+        </section>
+      </div>
+    </main>
+  </div>
+  <input id="imageUpload" type="file" accept="image/*" multiple hidden>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <dialog id="listDialog" class="modal"><form method="dialog" id="listForm"><div class="modal-icon">▦</div><h2>Make a new list</h2><p>Group notes into a chapter, project, or anything you like.</p><label class="modal-label" for="listNameInput">LIST NAME</label><input id="listNameInput" class="modal-input" type="text" placeholder="e.g. Cell biology" maxlength="60" required><div class="modal-actions"><button class="quiet-button" value="cancel">Cancel</button><button class="primary-button" id="createListConfirm" value="default">Create list <span>→</span></button></div></form></dialog>
+  <dialog id="subjectDialog" class="modal"><form method="dialog" id="subjectForm"><div class="modal-icon subject-modal-icon">◉</div><h2>Add a subject</h2><p>Keep related notes together in your library.</p><label class="modal-label" for="subjectNameInput">SUBJECT NAME</label><input id="subjectNameInput" class="modal-input" type="text" placeholder="e.g. Biology" maxlength="60" required><div class="modal-actions"><button class="quiet-button" value="cancel">Cancel</button><button class="primary-button" id="createSubjectConfirm" value="default">Add subject <span>→</span></button></div></form></dialog>
+  <dialog id="helpDialog" class="modal help-modal"><form method="dialog"><div class="modal-icon">✦</div><h2>Your notes, your way.</h2><p>Everything is saved automatically in this browser. Add images, format your notes, organize them by subject and chapter, or sketch an idea.</p><div class="help-note"><strong>About images & Google Docs</strong><span>Browsers don’t allow websites to write directly into a device’s folders. Images are saved inside your note in this browser, and can be downloaded individually. Google Docs opens with a copy-ready note; paste it into a document to continue.</span></div><div class="modal-actions"><button class="primary-button" value="default">Got it <span>✓</span></button></div></form></dialog>
+  <script src="app.js"></script>
+</body>
+</html>
