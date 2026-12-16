@@ -19,5 +19,5 @@ Open `index.html` in a modern browser. Notes are saved automatically in that bro
 Browsers do not let a page write to a project folder silently. Uploaded images are saved with the note in browser storage. Use **Save images** to choose a project folder; supported browsers create an `image` subfolder and write the note’s images there. If folder access is unavailable, the browser downloads the images for you to place in that folder.
 
 Google Docs does not accept direct writes from a standalone local webpage. The Google Docs action opens Docs and copies the note when clipboard access is available; paste the copied content into the document.
-This is just a HTML Project
+
 
